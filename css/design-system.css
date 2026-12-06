@@ -1,0 +1,657 @@
+/* Schimmelfix Design-System
+   Liegt über dem Webflow-CSS. Das Erscheinungsbild (Schrift Varela, Farben, Rundungen,
+   Buttons) bleibt wie im Original, vereinheitlicht werden nur Größen, Abstände und Breiten.
+   Mobile First: Grundwerte gelten fürs Handy, ab 768px bzw. 992px die größeren Werte. */
+
+/* ---------- Tokens ---------- */
+
+:root {
+  /* Farben und Formen aus dem Original */
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-hover);
+  --color-text: var(--grey-1);
+  --color-text-muted: #636363;
+  --color-surface: #f4f4f4;
+  --color-white: #ffffff;
+  --radius: 12px;
+  --shadow-card: 0 2px 30px #00000024;
+  --line: 3px;
+
+  /* Abstände */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  /* Layout */
+  --gutter: 16px;
+  --section: 48px;
+  --nav-height: 100px;
+  --content-width: 1200px;
+  --text-width: 680px;
+  --hero-width: 900px;
+
+  /* Schriftgrößen */
+  --size-hero: 32px;
+  --size-h1: 32px;
+  --size-h2: 26px;
+  --size-h3: 18px;
+  --size-body: 16px;
+  --size-small: 13px;
+  --size-button: 16px;
+
+  --line-height-hero: 1.05;
+  --line-height-heading: 1.2;
+  --line-height-body: 1.65;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --section: 96px;
+    --size-hero: 56px;
+    --size-h1: 56px;
+    --size-h2: 40px;
+    --size-h3: 24px;
+    --size-body: 17px;
+  }
+}
+
+/* ---------- Grundschrift ---------- */
+
+/* .body-font-varela schlägt auch das body-Styling in den eingebetteten Rechtstexten */
+body,
+.body-font-varela {
+  font-size: var(--size-body);
+  line-height: var(--line-height-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: var(--space-16);
+  line-height: var(--line-height-heading);
+}
+
+h1 {
+  font-size: var(--size-h1);
+}
+
+h2 {
+  font-size: var(--size-h2);
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--size-h3);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: var(--space-16);
+}
+
+/* Kein Außenabstand nach dem letzten Element, damit Innenabstände von Boxen gleich bleiben */
+h1:last-child,
+h2:last-child,
+h3:last-child,
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Webflow-Textklassen auf die Skala bringen ---------- */
+
+.hero-heading {
+  margin-bottom: var(--space-32);
+  font-size: var(--size-hero);
+  line-height: var(--line-height-hero);
+}
+
+.heading-jumbo {
+  font-size: var(--size-h1);
+  line-height: var(--line-height-heading);
+}
+
+.cta {
+  font-size: var(--size-h2);
+  line-height: var(--line-height-heading);
+}
+
+.bold-text,
+.kontaktheading {
+  font-size: var(--size-h3);
+  line-height: var(--line-height-heading);
+}
+
+.paragraph-bigger,
+.paragraph-bigger.cc-bigger-white-light {
+  font-size: var(--size-body);
+  line-height: var(--line-height-body);
+}
+
+.overline,
+.overline._12414124124 {
+  margin-bottom: var(--space-8);
+  font-size: var(--size-small);
+}
+
+/* ---------- Buttons: einheitliche Größe und Innenabstand ---------- */
+
+.primary-button,
+.secondary-button,
+.primary-button.cc-jumbo-button,
+.primary-button.cc-white-button,
+.primary-button.navbar,
+.secondary-button.cc-jumbo-button,
+.secondary-button.whatsapp {
+  padding: var(--space-16) var(--space-32);
+  font-size: var(--size-button);
+  line-height: 1.25;
+}
+
+/* Umrandeter Button auf Bildern: Rahmen wird vom Innenabstand abgezogen, damit er gleich hoch ist */
+.secondary-button.xyz {
+  padding: calc(var(--space-16) - var(--line)) calc(var(--space-32) - var(--line));
+}
+
+/* Beschriftungen innerhalb von Buttons übernehmen die Button-Größe */
+.not-navbar,
+.text-block,
+.text-block._234523 {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* ---------- Navigation ---------- */
+
+.navbar {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.container-2.nav {
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--gutter);
+  padding-left: var(--gutter);
+}
+
+.nav-menu-left {
+  gap: var(--space-32);
+}
+
+.nav-link-2 {
+  margin-right: 0;
+  margin-left: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.nav-link-2.dropdown {
+  gap: var(--space-8);
+}
+
+.dropdown-list {
+  padding: var(--space-16) var(--space-24);
+}
+
+.dropdown-link {
+  padding: var(--space-8) 0;
+}
+
+/* Aufgeklapptes Handy-Menü */
+.nav-menu-2 {
+  padding: var(--space-32) var(--gutter);
+}
+
+.nav-menu-mobile {
+  gap: var(--space-32);
+  text-align: left;
+}
+
+.nav-group-mobile {
+  margin-bottom: 0;
+}
+
+.text-block-3 {
+  padding-bottom: var(--space-8);
+  font-size: var(--size-h2);
+  line-height: var(--line-height-heading);
+}
+
+.link-4 {
+  padding: var(--space-4) 0;
+  font-size: var(--size-body);
+  line-height: var(--line-height-body);
+}
+
+/* Blog-Link: Desktop-Link wird im aufgeklappten Handy-Menü durch den Eintrag in .nav-menu-mobile ersetzt */
+.nav-link-blog {
+  display: none;
+}
+
+.nav-link-mobile {
+  text-decoration: none;
+}
+
+@media (min-width: 992px) {
+  .nav-menu-2 {
+    padding: 0;
+  }
+
+  .nav-link-blog {
+    display: block;
+  }
+}
+
+/* ---------- Startseite: Hero ---------- */
+
+.section,
+.section.cc-store-home-wrap {
+  margin-right: var(--gutter);
+  margin-left: var(--gutter);
+}
+
+.section.cc-store-home-wrap {
+  margin-top: var(--nav-height);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.intro-header {
+  margin-bottom: var(--section);
+}
+
+/* Text im Hero sitzt an der Inhaltskante, bei schmalen Fenstern 32px innerhalb des Bildes */
+.intro-content.cc-homepage {
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--space-32));
+  margin: 0 auto;
+  padding-right: var(--space-32);
+  padding-left: var(--space-32);
+}
+
+.intro-text {
+  margin-bottom: var(--space-32);
+}
+
+/* ---------- Startseite: Inhaltsblöcke ---------- */
+
+.container {
+  max-width: var(--content-width);
+}
+
+.motto-wrap {
+  margin-bottom: var(--section);
+}
+
+.feature {
+  padding: var(--space-32);
+}
+
+.feature-text {
+  line-height: var(--line-height-body);
+}
+
+.features-text-bold {
+  display: inline-block;
+  margin-bottom: var(--space-8);
+}
+
+.div-block-11 {
+  gap: var(--space-32);
+}
+
+.div-block-11 > h2 {
+  margin-bottom: 0;
+}
+
+.div-block-11.padding {
+  margin-bottom: var(--section);
+}
+
+.div-block-16 {
+  padding: var(--space-32);
+}
+
+/* Vorher/Nachher: Paare mit 16px, zwischen den Paaren 32px, alle Bilder gleich hoch */
+.div-block-10 {
+  gap: var(--space-16);
+  margin-bottom: var(--space-32);
+}
+
+.div-block-10.letzter {
+  margin-bottom: var(--section);
+}
+
+.image-8 {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.div-block-11.padding.cta-1231 {
+  gap: var(--space-16);
+  padding: var(--space-32);
+}
+
+.paragraph-4 {
+  max-width: var(--text-width);
+  margin-bottom: var(--space-32);
+}
+
+/* Bildkacheln: quadratisch, ab Tablet drei nebeneinander */
+.blog-heading {
+  margin-bottom: var(--section);
+}
+
+.blog-heading > h2 {
+  margin-bottom: 0;
+}
+
+.blog-heading ._3-col-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: var(--space-32);
+  margin-top: var(--space-32);
+}
+
+.blog-heading ._3-col-grid ._3-col-grid-content {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  aspect-ratio: 1;
+  background-position: 0 62%;
+}
+
+@media (min-width: 768px) {
+  .blog-heading ._3-col-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* „Rufen Sie uns an!“ und Vorteile */
+.div-block {
+  padding: var(--section) var(--gutter);
+}
+
+.div-block-2 {
+  width: 100%;
+  max-width: var(--content-width);
+}
+
+.div-block.grau .div-block-3 {
+  gap: 0;
+}
+
+.vorteil {
+  gap: var(--space-24);
+}
+
+.vorteil h3 {
+  margin-bottom: var(--space-8);
+}
+
+.check {
+  width: var(--space-48);
+}
+
+.image-div {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--content-width);
+}
+
+.image-2 {
+  right: 0;
+}
+
+/* ---------- Unterseiten: Seitenköpfe und Inhalte ---------- */
+
+.banner._2 {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Erster Block nach der fixierten Navigation beginnt unter ihr */
+.navbar + .banner,
+.navbar + .banner._2 {
+  margin-top: var(--nav-height);
+}
+
+.intro-content {
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
+  padding-right: var(--gutter);
+  padding-left: var(--gutter);
+}
+
+.text-container {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: var(--section);
+  padding-bottom: var(--section);
+}
+
+.text-container.abc {
+  gap: var(--section);
+}
+
+.text-container.abc._151532152 {
+  margin-top: 0;
+}
+
+.banner-1 {
+  max-width: var(--hero-width);
+}
+
+.banner .paragraph,
+.banner .paragraph.xyz {
+  width: auto;
+  max-width: var(--text-width);
+}
+
+/* Fällt mit dem Absatzabstand darüber zusammen: Text zu Button 32px */
+.button.padding-top {
+  margin-top: var(--space-32);
+}
+
+.image-5 {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.div-block-5 {
+  gap: var(--space-24);
+}
+
+.div-block-6 {
+  gap: 0;
+}
+
+.paragraph-2 {
+  max-width: var(--text-width);
+}
+
+@media (min-width: 992px) {
+  .div-block-5 {
+    gap: var(--space-64);
+  }
+}
+
+/* ---------- Kontaktseite ---------- */
+
+.div-block-5._124121 {
+  gap: var(--space-48);
+}
+
+.field-label {
+  margin-bottom: var(--space-8);
+  font-size: var(--size-small);
+}
+
+.field {
+  height: 48px;
+  margin: 0 0 var(--space-24);
+  padding: var(--space-8) var(--space-16);
+  font-size: var(--size-body);
+}
+
+.field.nachricht {
+  height: 150px;
+  margin-bottom: var(--space-24);
+}
+
+.div-block-7 {
+  column-gap: var(--space-24);
+  row-gap: 0;
+}
+
+.kontaktheading {
+  margin-bottom: var(--space-16);
+}
+
+.kontaktheading._1 {
+  margin-top: 0;
+}
+
+.kontaktheading._2 {
+  margin-top: var(--space-48);
+}
+
+.div-block-8 {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+@media (min-width: 992px) {
+  .div-block-5._124121 {
+    gap: var(--space-64);
+  }
+}
+
+/* ---------- Impressum und Datenschutz (eingebettete Texte) ---------- */
+
+.w-embed .wrapper {
+  max-width: var(--text-width);
+  margin: 0;
+  padding: 0;
+}
+
+.w-embed .wrapper h1 {
+  margin: 0 0 var(--space-16);
+  font-size: var(--size-h1);
+  line-height: var(--line-height-heading);
+}
+
+.w-embed .wrapper h2 {
+  margin: var(--space-48) 0 var(--space-16);
+  font-size: var(--size-h3);
+  line-height: var(--line-height-heading);
+}
+
+.w-embed .wrapper p {
+  margin: 0 0 var(--space-16);
+}
+
+/* ---------- 404 ---------- */
+
+.utility-page-wrap,
+._404-wrap {
+  padding: var(--gutter);
+}
+
+._404-content-wrap {
+  margin-bottom: var(--space-32);
+}
+
+/* ---------- Footer ---------- */
+
+.footer-1 {
+  padding-top: var(--section);
+  padding-bottom: var(--section);
+}
+
+.container-2 {
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
+  padding-right: var(--gutter);
+  padding-left: var(--gutter);
+}
+
+._3-col-grid.small {
+  align-items: start;
+  gap: var(--space-48) var(--space-32);
+  margin-top: 0;
+}
+
+.footer-grid-content {
+  gap: var(--space-16);
+}
+
+.footer-heading {
+  font-size: var(--size-h3);
+  line-height: var(--line-height-heading);
+}
+
+.footer-text {
+  font-size: var(--size-body);
+  line-height: var(--line-height-body);
+}
+
+.unterseiten,
+.kontaktm-glichkeiten {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.unterseite,
+.kontaktm-glichkeit {
+  align-items: center;
+  gap: var(--space-16);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.footer-2 {
+  padding: var(--space-32) var(--gutter);
+}
+
+.footer-2-text {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-8);
+  font-size: var(--size-small);
+}
+
+/* ---------- WhatsApp-Button ---------- */
+
+/* Handy: volle Breite zwischen den Seitenrändern, ab Tablet rechts unten */
+.right-corner {
+  right: var(--gutter);
+  bottom: var(--gutter);
+  left: var(--gutter);
+}
+
+@media (min-width: 768px) {
+  .right-corner {
+    left: auto;
+  }
+}
