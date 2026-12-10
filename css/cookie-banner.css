@@ -1,0 +1,18 @@
+/* Schimmelfix Cookie-Banner (CCM19)
+   CCM19 fügt das Banner direkt in die Seite ein, eigenes CSS ist im CCM19-Tarif gesperrt.
+   Deshalb kommen die Rundungen von hier: Fenster mit --radius, Buttons rund wie auf der Seite.
+   „html body“ vorne, weil CCM19 sein CSS später lädt und alle Rundungen zurücksetzt. */
+
+html body .ccm-root .ccm-modal-inner {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+html body .ccm-root .ccm-modal--footer .button,
+html body .ccm-root .ccm-modal--footer button,
+html body .ccm-root .ccm-widget--buttons .button,
+html body .ccm-root .ccm-widget--buttons button,
+html body .ccm-root .button.ccm--small,
+html body .ccm-root button.ccm--small {
+  border-radius: 999px;
+}
