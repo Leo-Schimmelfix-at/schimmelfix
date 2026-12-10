@@ -1,0 +1,201 @@
+/* Schimmelfix Unterseiten
+   Übernimmt den Look der Startseite: Fotos im Navy-Grading, weiße Schrift auf Seitenköpfen,
+   Buttons mit langem Pfeil. Baut auf css/design-system.css auf. */
+
+/* ---------- Seitenköpfe mit Foto ---------- */
+
+/* Das Hintergrundfoto wird über die Luminanz mit Navy eingefärbt */
+.banner.abc,
+.banner.dascyk,
+._404-wrap {
+  position: relative;
+  background-color: var(--color-primary);
+  background-blend-mode: luminosity;
+}
+
+/* Verlauf von links für die Lesbarkeit */
+.banner.abc::before,
+.banner.dascyk::before,
+._404-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(19, 67, 123, 0.85) 0%, rgba(19, 67, 123, 0.55) 55%, rgba(19, 67, 123, 0.25) 100%);
+}
+
+/* Auf dem Hotline-Banner (Text rechtsbündig) läuft der Verlauf von rechts */
+.banner.dascyk::before {
+  background: linear-gradient(270deg, rgba(19, 67, 123, 0.85) 0%, rgba(19, 67, 123, 0.55) 55%, rgba(19, 67, 123, 0.25) 100%);
+}
+
+.banner.abc .intro-content,
+.banner.dascyk .intro-content,
+._404-wrap > * {
+  position: relative;
+  z-index: 1;
+}
+
+.banner.abc .intro-content .text-container .overline,
+.banner.abc .intro-content .text-container .banner-1,
+.banner.abc .intro-content .text-container .paragraph,
+.banner.dascyk .intro-content .text-container .cta {
+  color: var(--color-white);
+}
+
+/* ---------- Einheitliches Seitenkopf-Bild (helle Wand mit Licht und Schatten) ---------- */
+
+/* Webflow setzt je Unterseite ein eigenes Bild über sehr spezifische Klassen-Kombinationen,
+   deshalb hier ausnahmsweise !important. Das Bild liegt auf einer eigenen Ebene (::before),
+   damit es wie das Hero-Foto der Startseite einzoomen und mitscrollen kann (css/animationen.css) */
+.navbar + .banner.abc,
+.blog-header {
+  position: relative;
+  overflow: hidden;
+  background-image: none !important;
+  background-color: var(--color-primary);
+}
+
+.navbar + .banner.abc::before,
+.blog-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(19, 67, 123, 0.85) 0%, rgba(19, 67, 123, 0.55) 55%, rgba(19, 67, 123, 0.25) 100%),
+    url("../assets/images/seitenkopf-1200.jpg") center 40% / cover no-repeat,
+    var(--color-primary);
+  background-blend-mode: normal, luminosity;
+}
+
+@media (min-width: 992px) {
+  .navbar + .banner.abc::before,
+  .blog-header::before {
+    background:
+      linear-gradient(90deg, rgba(19, 67, 123, 0.85) 0%, rgba(19, 67, 123, 0.55) 55%, rgba(19, 67, 123, 0.25) 100%),
+      url("../assets/images/seitenkopf-2400.jpg") center 40% / cover no-repeat,
+      var(--color-primary);
+    background-blend-mode: normal, luminosity;
+  }
+}
+
+.blog-header .blog-container {
+  position: relative;
+  z-index: 1;
+}
+
+.blog-header .blog-overline,
+.blog-header .blog-title,
+.blog-header .blog-intro {
+  color: var(--color-white);
+}
+
+/* ---------- Eingefärbte Bilder im Inhalt ---------- */
+
+.graded-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.graded-media img {
+  filter: saturate(0.3) contrast(1.05);
+}
+
+.graded-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-primary);
+  mix-blend-mode: color;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- Schimmelinfo-Artikel im Blog-Layout ---------- */
+
+/* Eine zentrierte Textspalte in Lesebreite, Typografie aus css/blog.css */
+.info-container {
+  max-width: calc(var(--text-width) + 2 * var(--gutter));
+}
+
+.info-article .blog-article-body {
+  padding-top: 0;
+}
+
+.info-article .blog-article-body > h2:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Schlichter Seitenkopf (Kontakt, Impressum, Datenschutz) ---------- */
+
+/* Bild, Verlauf, Einzoomen und Parallax kommen über .navbar + .banner.abc (oben und css/animationen.css) */
+.seitenkopf .intro-content {
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
+  margin-right: auto;
+  margin-left: auto;
+  padding: 0;
+  text-align: left;
+}
+
+.seitenkopf .text-container {
+  margin: 0;
+  padding: var(--section) var(--gutter);
+}
+
+.seitenkopf-overline {
+  margin-bottom: var(--space-8);
+  font-size: var(--size-small);
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--color-white);
+}
+
+.seitenkopf-title {
+  max-width: var(--hero-width);
+  margin-top: 0;
+  margin-bottom: var(--space-16);
+  font-size: var(--size-h1);
+  line-height: var(--line-height-heading);
+  color: var(--color-white);
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.seitenkopf-title:last-child {
+  margin-bottom: 0;
+}
+
+.seitenkopf-intro {
+  max-width: var(--text-width);
+  margin-bottom: 0;
+  font-size: var(--size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-white);
+}
+
+/* Zentrierte Variante, füllt den Bildschirm unter der Navigation (Danke-Seite) */
+.seitenkopf-zentriert {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-height));
+}
+
+.seitenkopf-zentriert .text-container {
+  text-align: center;
+}
+
+.seitenkopf-zentriert .seitenkopf-title,
+.seitenkopf-zentriert .seitenkopf-intro {
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+/* Kurze Wörter, hier nicht trennen */
+.seitenkopf-zentriert .seitenkopf-title {
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}

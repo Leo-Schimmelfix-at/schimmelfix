@@ -1,0 +1,257 @@
+/* Schimmelfix Kontaktseite
+   Seitenkopf über .seitenkopf (css/unterseiten.css), darunter Formular in grauer Karte
+   und rechts Erreichbarkeit (Navy-Karte) und Anschrift. Baut auf css/design-system.css auf. */
+
+/* ---------- Inhalt ---------- */
+
+.kontakt-section {
+  padding-top: var(--section);
+  padding-bottom: var(--section);
+  background-color: var(--color-white);
+}
+
+.kontakt-container {
+  display: grid;
+  gap: var(--space-24);
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--gutter);
+  padding-left: var(--gutter);
+}
+
+/* ---------- Formular ---------- */
+
+.kontakt-form-card {
+  padding: var(--space-24);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.kontakt-form-wrapper {
+  margin: 0;
+}
+
+.kontakt-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  margin: 0;
+}
+
+.kontakt-field-row {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.kontakt-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.kontakt-label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--color-text);
+}
+
+/* Weiße Felder auf grauer Karte, ohne Rahmen, Fokus als Navy-Ring */
+.kontakt-input {
+  width: 100%;
+  height: 52px;
+  margin: 0;
+  padding: 0 var(--space-16);
+  border: 0;
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px rgba(19, 67, 123, 0.08);
+  transition: box-shadow 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.kontakt-input::placeholder {
+  color: #9a9a9a;
+}
+
+.kontakt-input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.kontakt-textarea {
+  height: auto;
+  min-height: 150px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  resize: vertical;
+}
+
+.primary-button.kontakt-submit {
+  width: 100%;
+  margin-top: var(--space-8);
+  border: 0;
+  cursor: pointer;
+}
+
+.primary-button.kontakt-submit:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.kontakt-error {
+  margin-top: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius);
+  background-color: #fde8e4;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #8a2a1a;
+}
+
+/* ---------- Erreichbarkeit und Anschrift ---------- */
+
+.kontakt-info {
+  display: grid;
+  gap: var(--space-24);
+  align-content: start;
+}
+
+.kontakt-card {
+  padding: var(--space-24);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.kontakt-card-title {
+  margin-top: 0;
+  margin-bottom: var(--space-16);
+  font-size: var(--size-h3);
+  line-height: var(--line-height-heading);
+  color: var(--color-primary);
+}
+
+.kontakt-card-navy {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.kontakt-card-navy .kontakt-card-title {
+  color: var(--color-white);
+}
+
+.kontakt-hours {
+  margin: 0;
+}
+
+.kontakt-hours-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-16);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.kontakt-hours-row:first-child {
+  padding-top: 0;
+}
+
+.kontakt-hours-row dt {
+  font-weight: 400;
+}
+
+.kontakt-hours dd {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.kontakt-links {
+  display: grid;
+  gap: var(--space-16);
+  margin: var(--space-24) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kontakt-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.kontakt-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.kontakt-icon {
+  flex: none;
+  margin-top: 1px;
+  opacity: 0.78;
+}
+
+/* Bundesland bzw. „E-Mail“ klein über der Nummer */
+.kontakt-link-label {
+  display: block;
+  font-size: var(--size-small);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.kontakt-address {
+  margin-bottom: 0;
+  font-size: var(--size-body);
+  line-height: var(--line-height-body);
+}
+
+/* ---------- Tablet: Karten rechts nebeneinander unter dem Formular ---------- */
+
+@media (min-width: 768px) {
+  .kontakt-form-card,
+  .kontakt-card {
+    padding: var(--card-padding);
+  }
+
+  .kontakt-field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .kontakt-info {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* ---------- Desktop: Formular links, Infos rechts ---------- */
+
+@media (min-width: 992px) {
+  .kontakt-container {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-32);
+    align-items: start;
+  }
+
+  .kontakt-form-card {
+    padding: var(--space-48);
+  }
+
+  .kontakt-info {
+    grid-template-columns: 1fr;
+  }
+}

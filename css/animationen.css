@@ -1,0 +1,160 @@
+/* Schimmelfix Animationen
+   Ruhige Einblendungen beim Scrollen, Seitenstart-Animation, Parallax und Lenis-Smooth-Scroll.
+   Gesteuert von js/animationen.js. Bei „Bewegung reduzieren“ ist alles abgeschaltet. */
+
+/* ---------- Lenis (Grundregeln aus lenis.css, MIT-Lizenz) ---------- */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ---------- Seitenstart: Hero und Seitenköpfe gleiten nacheinander ein (reines CSS, kein Flackern) ---------- */
+
+@keyframes einblenden-hoch {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bild-ruhig {
+  from {
+    transform: scale(1.06);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.home-rating,
+.home-hero-title,
+.home-hero-actions,
+.navbar + .banner .text-container > *,
+.blog-header .blog-container > *,
+.blog-article-header > * {
+  animation: einblenden-hoch 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-hero-title,
+.navbar + .banner .text-container > :nth-child(2),
+.blog-header .blog-container > :nth-child(2),
+.blog-article-header > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.home-hero-actions,
+.navbar + .banner .text-container > :nth-child(n + 3),
+.blog-header .blog-container > :nth-child(n + 3),
+.blog-article-header > :nth-child(n + 3) {
+  animation-delay: 0.24s;
+}
+
+.home-hero-media {
+  animation: bild-ruhig 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Kopfbild der Unterseiten: gleiches ruhiges Einzoomen wie das Hero-Foto */
+@keyframes seitenkopf-ruhig {
+  from {
+    scale: 1.19;
+  }
+
+  to {
+    scale: 1.12;
+  }
+}
+
+.navbar + .banner.abc::before,
+.blog-header::before {
+  animation: seitenkopf-ruhig 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- Einblenden beim Scrollen ---------- */
+
+.js-reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Parallax ---------- */
+
+/* Etwas größer, damit beim Verschieben keine Kante sichtbar wird */
+.home-hero-image,
+.cta-bg-image {
+  transform: translate3d(0, var(--parallax, 0px), 0) scale(1.12);
+  will-change: transform;
+}
+
+.navbar + .banner.abc::before,
+.blog-header::before {
+  translate: 0 var(--parallax, 0px);
+  scale: 1.12;
+  will-change: translate, scale;
+}
+
+/* ---------- Prozess-Linie zeichnet sich beim Scrollen ---------- */
+
+.home-process-list::before {
+  transform: scaleY(var(--line-progress, 1));
+  transform-origin: top;
+}
+
+/* ---------- Bewegung reduzieren ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-rating,
+  .home-hero-title,
+  .home-hero-actions,
+  .home-hero-media,
+  .navbar + .banner .text-container > *,
+  .blog-header .blog-container > *,
+  .blog-article-header > * {
+    animation: none;
+  }
+
+  .js-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .home-hero-image,
+  .cta-bg-image {
+    transform: none;
+  }
+
+  .navbar + .banner.abc::before,
+  .blog-header::before {
+    animation: none;
+    translate: none;
+    scale: none;
+  }
+
+  .home-process-list::before {
+    transform: none;
+  }
+}

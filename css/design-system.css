@@ -3,6 +3,28 @@
    Buttons) bleibt wie im Original, vereinheitlicht werden nur Größen, Abstände und Breiten.
    Mobile First: Grundwerte gelten fürs Handy, ab 768px bzw. 992px die größeren Werte. */
 
+/* ---------- Schrift ---------- */
+
+/* Varela liegt auf dem eigenen Server (SIL Open Font License, siehe assets/fonts/OFL.txt),
+   damit beim Seitenaufruf keine Verbindung zu Google Fonts entsteht */
+@font-face {
+  font-family: "Varela";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/varela-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Varela";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/varela-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ---------- Tokens ---------- */
 
 :root {
@@ -13,6 +35,8 @@
   --color-text-muted: #636363;
   --color-surface: #f4f4f4;
   --color-white: #ffffff;
+  --color-footer: var(--primary-hover);
+  --color-footer-bottom: #0a2a50;
   --radius: 12px;
   --shadow-card: 0 2px 30px #00000024;
   --line: 3px;
@@ -34,12 +58,14 @@
   --content-width: 1200px;
   --text-width: 680px;
   --hero-width: 900px;
+  --card-padding: var(--space-32);
 
   /* Schriftgrößen */
   --size-hero: 32px;
   --size-h1: 32px;
   --size-h2: 26px;
   --size-h3: 18px;
+  --size-h4: var(--size-h3);
   --size-body: 16px;
   --size-small: 13px;
   --size-button: 16px;
@@ -169,6 +195,39 @@ p:last-child {
   padding: calc(var(--space-16) - var(--line)) calc(var(--space-32) - var(--line));
 }
 
+/* Alle Buttons heben sich beim Überfahren leicht an, werden eine Stufe dunkler und werfen einen weichen Schatten */
+.primary-button,
+.secondary-button {
+  transition: transform 0.2s ease, background-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-3px);
+}
+
+.primary-button:hover,
+.primary-button:active {
+  background-color: var(--color-primary-dark);
+  color: var(--color-white);
+  box-shadow: 0 8px 18px rgba(14, 52, 96, 0.25);
+}
+
+.primary-button.white:hover,
+.primary-button.contrast-white:hover,
+.primary-button.cc-white-button:hover {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-button:hover,
+  .secondary-button:hover {
+    transform: none;
+  }
+}
+
 /* Beschriftungen innerhalb von Buttons übernehmen die Button-Größe */
 .not-navbar,
 .text-block,
@@ -207,38 +266,306 @@ p:last-child {
   gap: var(--space-8);
 }
 
+/* Hover: Navy-Linie wächst unter dem Link von links auf, bleibt bei offenem Dropdown stehen */
+.nav-link-2 {
+  position: relative;
+}
+
+.nav-link-2::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-link-2:hover::after,
+.nav-link-2.w--open::after,
+.nav-link-2.w--current::after {
+  transform: scaleX(1);
+}
+
 .dropdown-list {
-  padding: var(--space-16) var(--space-24);
+  min-width: 220px;
+  padding: var(--space-8);
 }
 
+/* Dropdown blendet weich ein und gleitet leicht nach unten */
+.dropdown-list.w--open {
+  animation: dropdown-einblenden 0.22s ease-out;
+}
+
+@keyframes dropdown-einblenden {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pfeil am Menüpunkt dreht sich beim Öffnen */
+.nav-link-2.dropdown .icon {
+  transition: transform 0.22s ease;
+}
+
+.nav-link-2.dropdown.w--open .icon {
+  transform: rotate(180deg);
+}
+
+/* Links im Dropdown: hellgraue Fläche und leichter Versatz beim Überfahren */
 .dropdown-link {
-  padding: var(--space-8) 0;
+  padding: var(--space-8) 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
 }
 
-/* Aufgeklapptes Handy-Menü */
+.dropdown-link:hover,
+.dropdown-link.w--current {
+  padding-left: 18px;
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-list.w--open {
+    animation: none;
+  }
+}
+
+/* Buttons mit langem Pfeil (Navigation und Unterseiten) */
+.nav-cta,
+.arrow-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.button-arrow {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.primary-button:hover .button-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Aufgeklapptes Handy-Menü (unter 992px) ----------
+   Ruhige Liste: kleine Gruppenüberschrift, Links mit feiner Trennlinie und langem Pfeil,
+   unten Termin und Telefon. Füllt genau den Bildschirm unter der Navigation. */
+
 .nav-menu-2 {
-  padding: var(--space-32) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  /* 1px Zugabe, weil die Navigation durch Rundung 99px hoch ist und sonst eine Pixelzeile Seite durchscheint */
+  height: calc(100vh - var(--nav-height) + 1px);
+  height: calc(100dvh - var(--nav-height) + 1px);
+  padding: var(--space-24) var(--gutter) var(--space-32);
+  border-top: 1px solid rgba(19, 67, 123, 0.1);
+}
+
+/* Webflow setzt das geöffnete Menü per !important auf display:block, für die Spalte brauchen wir flex */
+.w-nav-overlay .nav-menu-2[data-nav-menu-open] {
+  display: flex !important;
 }
 
 .nav-menu-mobile {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: stretch;
   gap: var(--space-32);
+  width: 100%;
   text-align: left;
 }
 
 .nav-group-mobile {
+  align-self: stretch;
   margin-bottom: 0;
 }
 
 .text-block-3 {
   padding-bottom: var(--space-8);
-  font-size: var(--size-h2);
-  line-height: var(--line-height-heading);
+  font-size: var(--size-small);
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
 .link-4 {
-  padding: var(--space-4) 0;
-  font-size: var(--size-body);
-  line-height: var(--line-height-body);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(19, 67, 123, 0.1);
+  font-size: 20px;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+/* Langer Pfeil wie in den Buttons, als Maske in Schriftfarbe */
+.link-4::after {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 11px;
+  background-color: currentColor;
+  opacity: 0.35;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Cpath d='M1 8h29M24 2l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Cpath d='M1 8h29M24 2l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.link-4:hover::after,
+.link-4.w--current::after {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* Termin und Telefon sitzen unten im Menü */
+.nav-mobile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-top: auto;
+  padding-top: var(--space-16);
+}
+
+.primary-button.nav-mobile-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  width: 100%;
+  margin: 0;
+}
+
+.primary-button.nav-mobile-phone {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  border: 2px solid var(--color-primary);
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.primary-button.nav-mobile-phone:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* WhatsApp-Button würde bei offenem Menü die Buttons überdecken */
+body:has(.w-nav-button.w--open) .right-corner {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Der Termin-Button der Desktop-Navigation wäre im Handy-Menü doppelt */
+.nav-menu-2 .nav-menu-left.button {
+  display: none;
+}
+
+/* Beim Öffnen gleiten Gruppen und Buttons kurz nacheinander ein */
+.w-nav-overlay .nav-group-mobile,
+.w-nav-overlay .nav-mobile-actions {
+  animation: menue-einblenden 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.w-nav-overlay .nav-group-mobile:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.w-nav-overlay .nav-mobile-actions {
+  animation-delay: 0.12s;
+}
+
+@keyframes menue-einblenden {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hamburger: drei Linien, die sich beim Öffnen zum X drehen */
+._03-hamburger {
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+}
+
+.nav__icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  left: 10px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background-color: currentColor;
+  font-size: 0;
+  transition: background-color 0.2s ease;
+}
+
+.nav__icon::before,
+.nav__icon::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  font-family: inherit;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav__icon::before {
+  top: -8px;
+}
+
+.nav__icon::after {
+  top: 8px;
+}
+
+._03-hamburger.w--open .nav__icon {
+  background-color: transparent;
+}
+
+._03-hamburger.w--open .nav__icon::before {
+  transform: translateY(8px) rotate(45deg);
+}
+
+._03-hamburger.w--open .nav__icon::after {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-nav-overlay .nav-group-mobile,
+  .w-nav-overlay .nav-mobile-actions {
+    animation: none;
+  }
+
+  .nav__icon::before,
+  .nav__icon::after {
+    transition: none;
+  }
 }
 
 /* Blog-Link: Desktop-Link wird im aufgeklappten Handy-Menü durch den Eintrag in .nav-menu-mobile ersetzt */
@@ -252,7 +579,18 @@ p:last-child {
 
 @media (min-width: 992px) {
   .nav-menu-2 {
+    flex-direction: row;
+    height: auto;
     padding: 0;
+    border-top: 0;
+  }
+
+  .nav-menu-mobile {
+    display: none;
+  }
+
+  .nav-menu-2 .nav-menu-left.button {
+    display: flex;
   }
 
   .nav-link-blog {
@@ -547,30 +885,6 @@ p:last-child {
   }
 }
 
-/* ---------- Impressum und Datenschutz (eingebettete Texte) ---------- */
-
-.w-embed .wrapper {
-  max-width: var(--text-width);
-  margin: 0;
-  padding: 0;
-}
-
-.w-embed .wrapper h1 {
-  margin: 0 0 var(--space-16);
-  font-size: var(--size-h1);
-  line-height: var(--line-height-heading);
-}
-
-.w-embed .wrapper h2 {
-  margin: var(--space-48) 0 var(--space-16);
-  font-size: var(--size-h3);
-  line-height: var(--line-height-heading);
-}
-
-.w-embed .wrapper p {
-  margin: 0 0 var(--space-16);
-}
-
 /* ---------- 404 ---------- */
 
 .utility-page-wrap,
@@ -584,9 +898,11 @@ p:last-child {
 
 /* ---------- Footer ---------- */
 
+/* Footer in dunklem Navy statt Anthrazit, die CTA der Startseite läuft in diese Farbe aus */
 .footer-1 {
   padding-top: var(--section);
   padding-bottom: var(--section);
+  background-color: var(--color-footer);
 }
 
 .container-2 {
@@ -633,6 +949,13 @@ p:last-child {
 
 .footer-2 {
   padding: var(--space-32) var(--gutter);
+  background-color: var(--color-footer-bottom);
+}
+
+.footer-2-text,
+.link-3,
+.link-3:hover {
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .footer-2-text {
@@ -641,17 +964,145 @@ p:last-child {
   font-size: var(--size-small);
 }
 
-/* ---------- WhatsApp-Button ---------- */
-
-/* Handy: volle Breite zwischen den Seitenrändern, ab Tablet rechts unten */
-.right-corner {
-  right: var(--gutter);
-  bottom: var(--gutter);
-  left: var(--gutter);
+/* Helle Schrift auf dunklem Grund wirkt ohne Glättung fett */
+.footer {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* Nur die Überschriften weiß und kräftig, Texte und Links etwas kleiner und heller */
+.footer-1 .footer-text,
+.footer-1 .link,
+.footer-1 .link-2 {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-1 .link:hover,
+.footer-1 .link-2:hover {
+  color: var(--color-white);
+}
+
+/* Schimmelinfo-Links: Pfeil hinter dem Text, wandert beim Überfahren nach rechts */
+.unterseite {
+  gap: 12px;
+}
+
+.unterseite .footer-svg {
+  order: 1;
+  transition: transform 0.2s ease;
+}
+
+.unterseite:hover .footer-svg {
+  transform: translateX(4px);
+}
+
+/* Schlanke Linien-Symbole wie die übrigen Pfeile der Seite */
+.footer-svg {
+  display: block;
+  flex: none;
+  width: 18px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Ab Tablet drei Spalten, alle Überschriften auf einer Linie.
+   Am Tablet bekommt die Kontaktspalte ihre volle Textbreite, damit keine Nummer am Bindestrich umbricht */
 @media (min-width: 768px) {
-  .right-corner {
-    left: auto;
+  ._3-col-grid.small {
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-auto-flow: row;
+  }
+}
+
+@media (min-width: 992px) {
+  ._3-col-grid.small {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Impressum, Datenschutz, AGB nebeneinander, nur durch Abstand getrennt */
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-24);
+}
+
+.footer-legal .link-3 {
+  display: inline;
+}
+
+.footer-legal .link-3:hover {
+  color: var(--color-white);
+}
+
+/* ---------- WhatsApp-Button ---------- */
+
+/* Runder Button rechts unten mit WhatsApp-Logo; beim Überfahren fährt „Jetzt schreiben“ heraus.
+   Der Kreis bleibt rechts verankert, der Link wächst nach links, die Pill ist so hoch wie ein normaler Button. */
+.right-corner {
+  /* Liegt über allem, auch über Navigation, Handy-Menü und USP-Karte */
+  z-index: 2000;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  left: auto;
+}
+
+.secondary-button.whatsapp,
+.secondary-button.whatsapp:hover,
+.secondary-button.whatsapp:active {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  width: auto;
+  height: 52px;
+  padding: 0;
+  border-radius: 26px;
+  background-color: #24d365;
+  box-shadow: none;
+  transform: none;
+  text-transform: none;
+}
+
+.whatsapp-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+}
+
+.secondary-button.whatsapp .image-6 {
+  width: 28px;
+  height: 28px;
+}
+
+.whatsapp-label {
+  overflow: hidden;
+  max-width: 0;
+  padding-right: 0;
+  font-size: var(--size-button);
+  line-height: 52px;
+  letter-spacing: normal;
+  white-space: nowrap;
+  color: var(--color-white);
+  opacity: 0;
+  transition: max-width 0.3s ease, padding-right 0.3s ease, opacity 0.2s ease;
+}
+
+.secondary-button.whatsapp:hover .whatsapp-label,
+.secondary-button.whatsapp:focus-visible .whatsapp-label {
+  max-width: 200px;
+  padding-right: 24px;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-label {
+    transition: none;
   }
 }

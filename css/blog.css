@@ -200,32 +200,6 @@
   color: var(--color-text);
 }
 
-.blog-cta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-top: var(--space-64);
-  padding: var(--space-32);
-  border-radius: var(--radius);
-  background-color: var(--color-primary);
-  color: var(--color-white);
-}
-
-.blog-cta-title {
-  color: var(--color-white);
-}
-
-.blog-cta-text {
-  margin-bottom: var(--space-32);
-  color: var(--color-white);
-}
-
-.blog-cta-text a {
-  display: inline;
-  color: var(--color-white);
-  text-decoration: none;
-}
-
 @media (min-width: 992px) {
   .blog-article-image {
     aspect-ratio: 2 / 1;

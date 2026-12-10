@@ -1,2 +1,9 @@
 # macOS
 .DS_Store
+
+# Blog geht erst später online
+blog/
+
+# Bild-Originale und Screenshots, auf der Seite nicht verwendet
+assets/images/AdobeStock_*
+assets/images/Bildschirmfoto*
