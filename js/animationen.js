@@ -32,7 +32,6 @@
     ".banner._2 .div-block-5 > *",
     ".banner._2 .div-block-6",
     ".banner.dascyk .text-container > *",
-    ".blog-article-body > *",
     ".kontakt-form-card, .kontakt-card",
     ".impressum-zeile, .rechtliches-karte, .rechtliches-text > *",
     ".blog-card, .blog-article-figure",

@@ -111,7 +111,32 @@
   text-decoration: underline;
 }
 
+/* Weitere Beiträge unter dem neuesten: 1, 2 oder 3 nebeneinander */
+.blog-grid {
+  display: grid;
+  gap: var(--space-32);
+  margin-top: var(--space-32);
+}
+
+.blog-grid .blog-card {
+  grid-template-rows: auto 1fr;
+}
+
+.blog-grid .blog-card-link {
+  margin-top: auto;
+}
+
+@media (min-width: 768px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 992px) {
+  .blog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .blog-card-featured {
     grid-template-columns: 1fr 1fr;
   }
@@ -181,10 +206,30 @@
   margin-top: var(--space-32);
 }
 
-.blog-article-body ul {
+.blog-article-body ul,
+.blog-article-body ol {
   margin-top: 0;
   margin-bottom: var(--space-16);
   padding-left: var(--space-24);
+}
+
+/* Varela Round hat keinen Bold-Schnitt, Stichwörter heben sich über Navy ab (wie im Impressum).
+   Nur in Blogbeiträgen, die Schimmelinfo-Seiten bleiben wie sie sind */
+.blog-article:not(.info-article) .blog-article-body strong {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.blog-article-body a {
+  display: inline;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.blog-article-body a:hover {
+  text-decoration-thickness: 2px;
 }
 
 .blog-article-body li {

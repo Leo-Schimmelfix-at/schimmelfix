@@ -196,8 +196,11 @@
   text-decoration: none;
 }
 
+/* Webflow färbt Links beim Hover grau (a:hover), hier bleibt alles weiß, nur unterstrichen */
 .kontakt-link:hover {
+  color: var(--color-white);
   text-decoration: underline;
+  text-decoration-color: var(--color-white);
   text-underline-offset: 3px;
 }
 
