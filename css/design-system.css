@@ -896,6 +896,13 @@ body:has(.w-nav-button.w--open) .right-corner {
   margin-bottom: var(--space-32);
 }
 
+/* Familienfoto aus dem Hero der Startseite statt des Webflow-Bilds */
+._404-wrap {
+  background-image: url("../assets/images/hero-familie-2400.jpg");
+  background-position: 60% 50%;
+  background-size: cover;
+}
+
 /* ---------- Footer ---------- */
 
 /* Footer in dunklem Navy statt Anthrazit, die CTA der Startseite läuft in diese Farbe aus */
